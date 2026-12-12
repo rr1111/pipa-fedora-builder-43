@@ -25,3 +25,25 @@ jobs:
         name: pipa-fedora-45-plasma
         path: images/pipa-fedora-*-plasma-*/*.img
         retention-days: 7
+
+    - name: Upload build to Gofile
+      # Guest upload: no account needed. Anyone with the link can download;
+      # guest files are deleted after some days without downloads.
+      run: |
+        zip=$(ls images/pipa-fedora-*-plasma-*.zip | head -1)
+        sha=$(sha256sum "$zip" | cut -d' ' -f1)
+        resp=$(mktemp)
+        for try in 1 2 3; do
+          if curl -sS --fail-with-body -F "file=@$zip" https://upload.gofile.io/uploadfile -o "$resp" \
+             && [[ "$(jq -r .status "$resp")" == ok ]]; then
+            break
+          fi
+          echo "::warning::Gofile upload attempt $try failed: $(head -c 300 "$resp")"
+          (( try < 3 )) && sleep 60 || { echo "::error::Gofile upload failed"; exit 1; }
+        done
+        # the guest token lets anyone delete the file: keep it out of the log
+        tok=$(jq -r '.data.guestToken // empty' "$resp")
+        [[ -n "$tok" ]] && echo "::add-mask::$tok"
+        link=$(jq -r .data.downloadPage "$resp")
+        rm -f "$resp"
+        { echo "Gofile: $link"; echo; echo '```'; echo "$sha  $(basename "$zip")"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
