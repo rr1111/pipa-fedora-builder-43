@@ -9,3 +9,6 @@ repo_gpgcheck=0
 enabled=1
 enabled_metadata=1
 priority=90
+# old pipa-sound-conf 2.0 here obsoletes alsa-ucm-conf-sm8250 and downgrades
+# working audio; use the pocketblue:sm8250 version instead
+excludepkgs=pipa-sound-conf
