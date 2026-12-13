@@ -1,0 +1,8 @@
+# libcamera allocates camera frame buffers from the first DMA heap it can open:
+# linux,cma (named default_cma_region on this kernel, so skipped), then
+# reserved, then system. The "reserved" heap is a small carve-out that runs
+# out after a few frames, so camera apps fail with "dma-heap allocation
+# failure". Keep it root-only so libcamera falls back to the system heap.
+# Numbered 75 so it runs after 70-libcamera.rules, which opens every heap
+# to the video group.
+SUBSYSTEM=="dma_heap", KERNEL=="reserved", MODE="0600", GROUP="root"
