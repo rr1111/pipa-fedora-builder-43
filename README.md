@@ -1,4 +1,4 @@
-# Fedora Linux 44 for the Xiaomi Pad 6 (pipa)
+# Fedora Linux 45 for the Xiaomi Pad 6 (pipa)
 
 [![](https://img.shields.io/badge/Pipa%20Linux%20Wiki-8A2BE2)](https://rr1111.github.io/pipa-linux-wiki)
 [![](https://img.shields.io/badge/Releases-0000FF)](https://github.com/rr1111/pipa-fedora-builder-43/releases)
@@ -26,7 +26,7 @@
 ### Kernel Status:
 | Sleep | Speakers | Mic | WLAN | Bluetooth | (Fast) Charging | Battery Status | Hall | Display | Brightness | Touch | GPU | USB (Host/Client) | DP alt mode | UFS | Back Camera | Front Camera | Sensors | Xiaomi Keyboard | Pen | Hall Sensor
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ (~10w) | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ⚠️ (sometimes) | ❌️ | ⚠️ (flaky) | ✅️ | ✅️ | ✅ |
+| ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ (~10w) | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ | ✅️ (no autofocus) | ✅️ | ✅️ | ✅️ | ✅️ | ✅ |
 
 ### User Notes:
 - Kernel updates are handled by dnf. The updated boot image will be flashed to the active slot
@@ -44,12 +44,13 @@
 Change these default credentials after installation.
 
 ### Issues (all flavors):
-- Front camera doesnt work, back camera might
-- Sensors may break after suspend, so they are disabled by default. To enable them install ```pipa-sensors``` and enable the ```iio-sensor-proxy``` & ```hexagonrpcd-sdsp``` services
-- To automatically restart the services and fix the sensors, install ```pipa-sensor-restart```. It takes ~10-15s after waking for the sensors to come back online (might not always work)
+- Back camera has no autofocus (fixed focus)
+- Camera images are processed in software (libcamera software ISP), so pictures are grainy in low light
+- The front camera can still show flicker bands under room lights at the smaller resolutions (640x480, 1280x720, 1632x1224); the default full-resolution mode is not affected
 
 ### Tips and Tricks:
 - Run ```widevine-installer``` to install the Widevinde CDM for Firefox and Chromium based browsers, works for system packages only. **(The widevine CDM module is not altered in any way, nor is it preinstalled or distributed by me)**
+- Camera flicker avoidance works out of the box for 50 Hz mains (e.g. Europe, India). **Only if** your mains frequency is 60 Hz (e.g. USA), copy ```/usr/share/libcamera/ipa/simple/hi846.yaml``` and ```ov13b10.yaml``` to ```/etc/libcamera/ipa/simple/``` and change ```flickerPeriod: 10000``` to ```flickerPeriod: 8333``` in the copies
 - Visit [Pipa Linux Wiki](https://rr1111.github.io/pipa-linux-wiki) for more & general Info
 - KDE Flavors: 
 	- Apply the screen rotation to plasmalogin in Settings -> Login Screen -> Apply Plasma Settings...
@@ -71,6 +72,7 @@ Change these default credentials after installation.
 - [nabu-fedora-builder](https://github.com/nik012003/nabu-fedora-builder) original original scripts
 - [Kernel port](https://github.com/pipa-mainline/linux) by adomerle, V1p0ll, Lukapanio, domin746826 and others
 - [Void templates](https://github.com/pipa-mainline/void-pipa) by adomerle
+- [maakiopus](https://github.com/maakiopus/PKGBUILDs-pipa) for the sensor auto-rotate and suspend/resume fixes
 - [Fedora Linux](https://www.fedoraproject.org)
 
 This project is not associated with Fedora Linux or RedHat!
