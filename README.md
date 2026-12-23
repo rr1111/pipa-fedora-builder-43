@@ -1,4 +1,4 @@
-# Fedora Linux 44 for the Xiaomi Pad 6 (pipa)
+# Fedora Linux 45 for the Xiaomi Pad 6 (pipa)
 
 [![](https://img.shields.io/badge/Pipa%20Linux%20Wiki-8A2BE2)](https://rr1111.github.io/pipa-linux-wiki)
 [![](https://img.shields.io/badge/Releases-0000FF)](https://github.com/rr1111/pipa-fedora-builder-43/releases)
